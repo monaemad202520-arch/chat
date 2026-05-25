@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Smart Data City Bot</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background: linear-gradient(135deg,#0b1220,#111827);
+}
+
+/* ===== BOT ICON ===== */
+.bot-icon{
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(0,255,200,0.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:transparent;
+  animation:pulse 2s infinite;
+}
+
+.bot-icon img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* ===== CHAT ===== */
+.chat{
+  width:330px;
+  height:450px;
+  position:fixed;
+  bottom:110px;
+  right:20px;
+  background:#0f172a;
+  border-radius:15px;
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.header{
+  background:linear-gradient(90deg,#0ea5e9,#22c55e);
+  padding:12px;
+  color:white;
+  text-align:center;
+  font-weight:bold;
+}
+
+.messages{
+  flex:1;
+  padding:10px;
+  overflow:auto;
+  color:white;
+  font-size:13px;
+}
+
+.msg{
+  margin:6px 0;
+  padding:8px;
+  border-radius:10px;
+  max-width:90%;
+  line-height:1.5;
+}
+
+.user{
+  background:#2563eb;
+  margin-left:auto;
+}
+
+.bot{
+  background:#1f2937;
+  margin-right:auto;
+}
+
+input{
+  padding:10px;
+  border:none;
+  outline:none;
+  background:#111827;
+  color:white;
+  border-top:1px solid #333;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOT ICON -->
+<div class="bot-icon" onclick="toggleChat()">
+  <img src="https://www.shutterstock.com/image-vector/chat-bot-icon-virtual-smart-600nw-2478937553.jpg" alt="bot">
+</div>
+
+<!-- CHAT -->
+<div class="chat" id="chat">
+  <div class="header">مدينة البيانات الذكية ☁️🖥️</div>
+  <div class="messages" id="messages"></div>
+  <input id="input" placeholder="اكتب سؤالك..." onkeypress="send(event)">
+</div>
+
+<script>
+
+let opened = false;
+
+/* ===== OPEN CHAT ===== */
+function toggleChat(){
+  let chat = document.getElementById("chat");
+  chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+
+  if(!opened){
+    botMsg("👋 أهلاً بيك في مدينة البيانات الذكية!\nأنا هنا أشرح لك البريد الإلكتروني، الحوسبة السحابية، ومراكز البيانات بطريقة سهلة 😊");
+    opened = true;
+  }
+}
+
+/* ===== SEND MESSAGE ===== */
+function send(e){
+  if(e.key === "Enter"){
+    let input = document.getElementById("input");
+    let text = input.value.trim();
+    if(text === "") return;
+
+    addMsg(text,"user");
+    input.value = "";
+
+    setTimeout(()=>{
+      addMsg(getReply(text),"bot");
+    },500);
+  }
+}
+
+/* ===== ADD MESSAGE ===== */
+function addMsg(text,type){
+  let div = document.createElement("div");
+  div.className = "msg " + type;
+  div.innerText = text;
+
+  document.getElementById("messages").appendChild(div);
+  document.getElementById("messages").scrollTop = 9999;
+}
+
+function botMsg(text){
+  addMsg(text,"bot");
+}
+
+/* ===== SMART RESPONSES ===== */
+
+function getReply(msg){
+
+  msg = msg.toLowerCase();
+
+  if(msg.includes("سلام") || msg.includes("مرحبا") || msg.includes("hello") || msg.includes("هاي") || msg.includes("اهلا")){
+    let greetings = [
+      "👋 أهلاً بيك في مدينة البيانات الذكية!",
+      "🌟 مرحبًا! اسأل براحتك 😊",
+      "🏙️ أهلاً بك داخل المدينة الرقمية"
+    ];
+    return greetings[Math.floor(Math.random()*greetings.length)];
+  }
+
+  if(msg.includes("بريد") || msg.includes("email")){
+    return "📧 البريد الإلكتروني وسيلة لإرسال الرسائل عبر الإنترنت بسرعة.";
+  }
+
+  if(msg.includes("سحابة") || msg.includes("cloud")){
+    return "☁️ الحوسبة السحابية تعني تخزين البيانات على الإنترنت بدل الجهاز.";
+  }
+
+  if(msg.includes("مركز") || msg.includes("بيانات")){
+    return "🖥️ مراكز البيانات هي أماكن ضخمة لتخزين وتشغيل المواقع والتطبيقات.";
+  }
+
+  if(msg.includes("انترنت")){
+    return "🌐 الإنترنت شبكة تربط العالم كله ببعضه.";
+  }
+
+  if(msg.includes("انت مين")){
+    return "🤖 أنا مساعد مدينة البيانات الذكية.";
+  }
+
+  return "🤔 جرب تسأل عن: البريد - السحابة - مراكز البيانات - الإنترنت";
+}
+
+</script>
+
+</body>
+</html>
